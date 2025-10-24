@@ -1,0 +1,182 @@
+    /* ====== RESET ====== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+  
+      html {
+        scroll-behavior: smooth;
+      }
+  
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #0f172a;
+        color: white;
+        overflow-x: hidden;
+      }
+  
+      /* ====== NAVBAR ====== */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px 60px;
+        background: rgba(15, 23, 42, 0.8);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+  
+      nav.shrink {
+        padding: 10px 60px;
+        background: rgba(15, 23, 42, 0.95);
+      }
+  
+      nav h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #38bdf8;
+        letter-spacing: 1px;
+      }
+  
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+  
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        position: relative;
+      }
+  
+      nav ul li a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        left: 0;
+        bottom: -4px;
+        background: #38bdf8;
+        transition: 0.3s;
+      }
+  
+      nav ul li a:hover::after {
+        width: 100%;
+      }
+  
+      /* ====== HERO SECTION ====== */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0ea5e9, #1e3a8a);
+        text-align: center;
+        animation: fadeIn 1.5s ease-out;
+      }
+  
+      .hero h2 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+  
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        color: #f1f5f9;
+      }
+  
+      .btn {
+        margin-top: 30px;
+        padding: 12px 30px;
+        border: none;
+        background: #38bdf8;
+        color: #0f172a;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+  
+      .btn:hover {
+        background: white;
+        transform: translateY(-3px);
+      }
+  
+      /* ====== SCROLL SECTION ====== */
+      section {
+        padding: 100px 80px;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.7s ease-out;
+      }
+  
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+  
+      section:nth-child(even) {
+        background: #1e293b;
+      }
+  
+      section h3 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: #38bdf8;
+      }
+  
+      section p {
+        max-width: 700px;
+        line-height: 1.8;
+      }
+  
+      /* ====== FOOTER ====== */
+      footer {
+        text-align: center;
+        padding: 40px;
+        background: #0f172a;
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+  
+      /* ====== KEYFRAMES ====== */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+  
+      /* ====== RESPONSIVE ====== */
+      @media (max-width: 768px) {
+        nav {
+          padding: 15px 30px;
+        }
+        nav ul {
+          gap: 15px;
+        }
+        .hero h2 {
+          font-size: 2.2rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+        section {
+          padding: 80px 30px;
+        }
+      }
